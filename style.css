@@ -47,3 +47,11 @@ footer.wrap{font-size:13px;color:var(--muted);padding:24px 0 34px}
 @media(max-width:950px){.mast{padding:13px 0;gap:10px}nav{order:3;width:100%;justify-content:space-between}nav a{text-align:center;flex:1;padding:7px 3px}.workspace{grid-template-columns:minmax(0,1fr) 250px;gap:14px}.panel{padding:17px}}
 @media(max-width:770px){.workspace{grid-template-columns:minmax(0,1fr)}.intro{padding:22px 0 18px}.panel{padding:16px;border-radius:14px}nav a{font-size:13px}nav a span{display:none}.row{gap:8px}.metric{font-size:30px}.brand{font-size:17px}.wrap{width:94%}}
 @media(max-width:400px){nav{gap:0}nav a{font-size:12px;white-space:nowrap}.panel{padding:13px}.code{padding:5px 10px}}
+.mast{padding:12px 0;gap:8px}
+.mast nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));flex:1;gap:2px;max-width:880px}
+.mast nav a{white-space:nowrap;font-size:14px;display:flex;align-items:center;justify-content:center;padding:9px 2px}
+.mast nav a span{margin-right:5px}
+@media(max-width:1120px){.mast nav{order:3;max-width:none;flex:0 0 100%;width:100%}.mast{min-height:0}}
+@media(max-width:840px){.mast nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.mast nav a{font-size:13px;padding:8px 1px}.mast nav a span{display:inline}}
+@media(max-width:420px){.mast nav a{font-size:12px}.mast nav a span{display:none}}
+@media(pointer:coarse){.mast nav a{min-height:42px}}
