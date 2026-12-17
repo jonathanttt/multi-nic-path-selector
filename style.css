@@ -53,5 +53,6 @@ footer.wrap{font-size:13px;color:var(--muted);padding:24px 0 34px}
 .mast nav a span{margin-right:5px}
 @media(max-width:1120px){.mast nav{order:3;max-width:none;flex:0 0 100%;width:100%}.mast{min-height:0}}
 @media(max-width:840px){.mast nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.mast nav a{font-size:13px;padding:8px 1px}.mast nav a span{display:inline}}
-@media(max-width:420px){.mast nav a{font-size:12px}.mast nav a span{display:none}}
+@media(max-width:420px){.mast nav a{font-size:12px}.mast nav a span{display:inline;font-size:10px;margin-right:3px}}
+@media(max-width:355px){.mast nav a{flex-direction:column;line-height:1.3;gap:2px}.mast nav a span{margin:0}}
 @media(pointer:coarse){.mast nav a{min-height:42px}}

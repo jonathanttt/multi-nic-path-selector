@@ -1,5 +1,11 @@
 # Multi-NIC Path Selector
 
+### Guided replay
+
+Follow five checkpoints from the same 24-round selector trace as the inspector. Compare an immediate timeout response with a four-miss cutoff. A score-based switch may occur before the failure threshold. The dots illustrate replies and misses at a slowed pace.
+
+Choose a scenario above the animation. Pause, jump to a numbered step, or replay the sequence. Detailed controls remain below. With reduced motion enabled, the lesson opens on its result and plays only on request.
+
 ## Export probes for the other labs
 
 Run `node capture.mjs probes.json` to measure 24 loopback rounds with the demo's delay and dropout schedule. Open [RTT Replay Lab](https://jonathanttt.github.io/rtt-replay-lab/) or [Compute Lab Integration](https://jonathanttt.github.io/compute-lab-integration/) and select the resulting JSON file. The browser simulation alone cannot send UDP probes.

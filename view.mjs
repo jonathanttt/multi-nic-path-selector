@@ -1,6 +1,6 @@
-import { Selector } from "./selector.mjs";
+import { simulate, paths } from "./simulation.mjs";
+import { createWalk } from "./walk.mjs";
 const lab = document.querySelector("#lab");
-const paths = ["ethernet", "wifi", "relay"];
 const names = { ethernet: "Ethernet", wifi: "Wi-Fi", relay: "Relay", none: "暫停" };
 const colors = {
   ethernet: "var(--accent)",
@@ -39,7 +39,7 @@ lab.innerHTML = `
  <div class="stack">
   <div class="panel stack">
     <div class="row">
-      <div><div class="eyebrow">24 輪回放　/　目前路徑</div><div id="route" class="metric" aria-live="polite"></div></div>
+      <div><div class="eyebrow" id="mp-detail">24 輪回放　/　目前路徑</div><div id="route" class="metric" aria-live="polite"></div></div>
       <div><div class="muted">全程收到回覆</div><h2 id="confirmed"></h2></div>
     </div>
     <div id="graph" class="mp-graph"></div>
@@ -82,28 +82,25 @@ const latency = el("latency"),
   wins = el("wins"),
   miss = el("miss"),
   round = el("round");
-function update() {
+const walk=createWalk(config=>{
+  latency.value=config.latency;
+  wins.value=config.wins;
+  miss.value=config.miss;
+  el("relay").checked=config.enabled;
+  round.value=config.miss===1 ? 11 : 12;
+  update();
+});
+function update(inspect=false) {
   const count = round.valueAsNumber;
   const enabled = el("relay").checked;
-  const selector = new Selector(paths, {
-    failAfter: miss.valueAsNumber,
-    wins: wins.valueAsNumber,
-  });
-  const trace = [];
-  for (let r = 1; r <= 24; r++) {
-    const direct = r < 11 || r >= 19;
-    const readings = {
-      ethernet: direct ? (r >= 6 && r < 11 ? latency.valueAsNumber : 2) : null,
-      wifi: direct ? 19 : null,
-      relay: enabled && (r < 16 || r >= 19) ? 39 : null,
-    };
-    const decision = selector.step(r * 250, readings);
-    trace.push({
-      ...decision,
-      readings,
-      ok: decision.active !== null && readings[decision.active] !== null,
-    });
-  }
+  const settings={miss:miss.valueAsNumber,wins:wins.valueAsNumber,latency:latency.valueAsNumber,enabled};
+  const trace=simulate(settings);
+  if(inspect)showRound(trace,count,enabled);
+  walk(trace,settings,inspect?count:null,n=>showRound(trace,n,enabled));
+}
+function showRound(trace,count,enabled){
+  round.value=count;
+  el("mp-detail").textContent="檢視第 "+count+" 輪　/　目前路徑";
   const row = trace[count - 1],
     path = row.active ?? "none";
   const confirmed = trace.filter((r) => r.ok).length;
@@ -167,11 +164,11 @@ function update() {
         : "已送出工作，但沒有收到回覆。"
       : "本輪未送出工作。");
 }
-lab.addEventListener("input", update);
+lab.addEventListener("input", e=>update(e.target===round));
 for (const button of lab.querySelectorAll("[data-round]"))
   button.onclick = () => {
     round.value = button.dataset.round;
-    update();
+    update(true);
   };
 el("immediate").onclick = () => {
   miss.value = 1;
