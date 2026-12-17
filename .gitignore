@@ -1,0 +1,5 @@
+local*.json
+*.pcap*
+*.etl
+*.log
+node_modules/
