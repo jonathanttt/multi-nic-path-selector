@@ -1,5 +1,13 @@
 # Multi-NIC Path Selector
 
+## Export probes for the other labs
+
+Run `node capture.mjs probes.json` to measure 24 loopback rounds with the demo's delay and dropout schedule. Open [RTT Replay Lab](https://jonathanttt.github.io/rtt-replay-lab/) or [Compute Lab Integration](https://jonathanttt.github.io/compute-lab-integration/) and select the resulting JSON file. The browser simulation alone cannot send UDP probes.
+
+For your own authorized private LAN endpoints use `node capture.mjs probes.json --lan local.json` with the LAN configuration below. Choose 18–200 rounds (24 by default). Use unique IDs `ethernet`, `wifi` and optionally `relay`. A single direct path works for the integrated lab. The two-path replay requires replies from both direct paths. Choose a fresh output path each time. The final write uses exclusive creation and refuses to overwrite an existing file.
+
+The `compute-lab.probes.v1` document stores only source class (`loopback` or `lan`) and rows of Ethernet, Wi-Fi and relay probe RTTs in milliseconds. A null marks an unconfigured path or an unconfirmed probe within the 160 ms budget. No host IDs, IP addresses, ports, wall-clock times or application payloads are copied. Treat timings as private if they might reveal network behavior. Keep the file and LAN configuration outside version control.
+
 **[Open the interactive demo ↗](https://jonathanttt.github.io/multi-nic-path-selector/)** · Explore 24 rounds without installing anything. The browser uses a synthetic trace. The Node.js demo sends real UDP datagrams on loopback and injects delays and missing replies.
 
 ## Try it

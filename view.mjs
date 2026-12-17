@@ -186,3 +186,10 @@ el("reset").onclick = () => {
   update();
 };
 update();
+lab.insertAdjacentHTML("beforeend", `
+  <section class="panel stack" style="margin-top:16px">
+    <h2>把 UDP 量測送回實驗</h2>
+    <p>在此專案執行 <code>node capture.mjs probes.json</code>，取得 24 輪本機回環資料。每輪保留三條路徑的 RTT，未回覆記為 null。瀏覽器模擬不會存取網卡。</p>
+    <div class="row"><a href="https://jonathanttt.github.io/rtt-replay-lab/">01 · 匯入雙路回放 ↗</a>
+    <a href="https://jonathanttt.github.io/compute-lab-integration/">整合實驗 ↗</a></div>
+  </section>`);
