@@ -3,10 +3,10 @@ import { createWalk } from "./walk.mjs";
 const lab = document.querySelector("#lab");
 const names = { ethernet: "Ethernet", wifi: "Wi-Fi", relay: "Relay", none: "暫停" };
 const colors = {
-  ethernet: "var(--accent)",
+  ethernet: "var(--green)",
   wifi: "var(--blue)",
   relay: "var(--orange)",
-  none: "#617480",
+  none: "#99a9b9",
 };
 const why = {
   warmup: "等待初始樣本",
@@ -22,7 +22,7 @@ lab.innerHTML = `
 <style>
 .mp-graph {display:grid;gap:12px}
 .mp-strip {display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
-.mp-strip span{display:block;background:var(--soft);min-height:31px;border-radius:4px}
+.mp-strip span{display:block;background:#202e3a;min-height:31px;border-radius:4px}
 .mp-strip .mp-picked{outline:2px solid var(--ink);outline-offset:1px}
 .mp-lane{display:flex;gap:8px;align-items:baseline}
 .mp-lane span{font-size:13px;color:var(--muted)}
