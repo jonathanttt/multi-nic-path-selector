@@ -1,5 +1,9 @@
 # Multi-NIC Path Selector
 
+**Compute Lab 04 / 09** · [Open demo](https://jonathanttt.github.io/multi-nic-path-selector/) · [All labs](https://github.com/jonathanttt/compute-lab-integration#lab-directory) · [← 03 Stage reservations](https://github.com/jonathanttt/stage-gang-lab) · [05 Worker placement →](https://github.com/jonathanttt/network-aware-placement)
+
+When is a second interface worth switching to?
+
 ### Guided replay
 
 Follow five checkpoints from the same 24-round selector trace as the inspector. Compare an immediate timeout response with a four-miss cutoff. A score-based switch may occur before the failure threshold. The dots illustrate replies and misses at a slowed pace.
